@@ -56,10 +56,11 @@ We replayed the 720 permutations of the six archived versions on the same test c
 | [Figure 2 decisions](results/figure2_decisions.csv) · [Figure 3 crop recovery](results/figure3_crop_recovery.csv) · [Figure 3 radius summary](results/figure3_radius_summary.csv) | We provide the plotted aggregate values. |
 | [results/inputs](results/inputs) and [results/provenance.csv](results/provenance.csv) | We extract the final aggregate inputs from the submission supplement and list each source and digest. |
 | [scripts/build_manuscript_outputs.py](scripts/build_manuscript_outputs.py) | We recompute the exact intervals, joint states and paired comparisons, then rebuild Tables 1–5 and Figures 2–3. The reconstructed figures preserve the data and use an independent layout. |
-| [reproduce_sequential.py](reproduce_sequential.py) and [reproduce_posthoc_order.py](reproduce_posthoc_order.py) | We replay decisions from the anonymized observation packets supplied with the manuscript. |
+| [data/sequential_replay_reference.zip](data/sequential_replay_reference.zip) and [records/](records/) | We provide seven final S7 reference files and the anonymized calibration and test observations for decision-level replay. |
+| [reproduce_sequential.py](reproduce_sequential.py) and [reproduce_posthoc_order.py](reproduce_posthoc_order.py) | We replay the frozen comparison and the 720-order post hoc analysis. |
 | [study_code](study_code) and [figures](figures) | We provide the analysis and receiver sources and the original manuscript artwork. |
 
-We rebuilt the public tables and figures with Python 3.13, Matplotlib 3.10.9, NumPy 2.4.6, and SciPy 1.17.1. The public reproduction uses only the aggregate inputs in this repository.
+We rebuilt the public tables and figures with Python 3.13, Matplotlib 3.10.9, NumPy 2.4.6, and SciPy 1.17.1. We regenerate these tables and figures from the aggregate inputs in this repository.
 
 ```text
 python -m pip install -r requirements.txt
@@ -68,11 +69,17 @@ python -X utf8 scripts/build_manuscript_outputs.py --output reproduced
 
 We compared all table rows with the LaTeX manuscript and compared the figure data with the official graphics and archived supplement. We verified file identity against [SHA256SUMS](SHA256SUMS).
 
-For decision-level sequential replay, we supplied the complete result tables in the accompanying `Supplementary_Data.zip` and the anonymized observations in `Supplementary_Code.zip` under `records/`. We run the scripts with `records/` beside them and the data ZIP path as the argument.
+### Decision-level replay
+
+We store the registered contract, frozen rule selection, endpoint and cap tables, paired exact-recovery outcomes and diagnostics, and all 1,440 policy-order result rows in [the replay reference ZIP](data/sequential_replay_reference.zip). We copied these seven S7 files byte-for-byte from our final analysis records.
+
+We provide [calibration.npz](records/calibration.npz) and [test.npz](records/test.npz). Each file represents 6,000 originals through 8,000 original-population entries, including paired marked and unmarked versions of natural originals. We store group labels, randomized original ordinals, local equality codes for candidates, Hamming distances and truth-match flags. The packets contain no images, source identifiers, watermark payloads or model logits.
 
 ```text
-python -X utf8 reproduce_sequential.py Supplementary_Data.zip
-python -X utf8 reproduce_posthoc_order.py Supplementary_Data.zip
+python -X utf8 reproduce_sequential.py data/sequential_replay_reference.zip
+python -X utf8 reproduce_posthoc_order.py data/sequential_replay_reference.zip
 ```
+
+We use the first command to verify the two frozen rules and the registered R1 and R2 decisions. We use the second command to verify the post hoc order comparison on the same test cohort. We archived the earlier aggregate analysis in [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25162578).
 
 We used [COCO 2017](https://cocodataset.org/#download) and [DiffusionDB](https://huggingface.co/datasets/poloclub/diffusiondb) from their public distributors, and the [Adobe TrustMark implementation and Q checkpoints](https://github.com/adobe/trustmark/tree/010a8f3bf885eec6f2aaa418380afc41d68bb3e5). Image-to-packet inference also depends on the source images, model weights, and measurement environment.

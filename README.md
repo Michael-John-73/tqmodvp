@@ -47,20 +47,32 @@ We calculated paired gains and losses for the schedule relative to the fixed rad
 
 We replayed the 720 permutations of the six archived versions on the same test cohort. When the 90% central crop occupied positions four through six, both rules showed additional exact recoveries after inspection three. When the crop occupied positions one through three, neither showed any. Exchanging versions three and four shifted 10 fixed-rule and 11 scheduled-rule recoveries to later inspections. Each rule retained the same final recovery set for that exchange. We interpret these results as sensitivity to order on the archived cohort.
 
-## Data, code, and reproduction
+## Final analysis records and reproduction
 
 | Path | Contents |
 | --- | --- |
-| [reproduce_sequential.py](reproduce_sequential.py) and [reproduce_posthoc_order.py](reproduce_posthoc_order.py) | We replay registered and post hoc decisions on the released records. |
-| [study_code](study_code) | We provide the measurement and analysis sources. We edited comments and docstrings for this release and verified that the executable logic matches the source snapshots. The study receipts refer to the files used at measurement time. |
-| [figures](figures) | We provide the original manuscript figure PDFs and PNG copies of the same artwork. |
+| [protocol/analysis_history.md](protocol/analysis_history.md) | We link the final reported analyses to their original registrations, the sequential freeze, and the recorded statistical amendment. |
+| [results/tables.md](results/tables.md) | We provide Tables 1–5 in Markdown and as separate CSV files in the same folder. |
+| [Figure 2 decisions](results/figure2_decisions.csv) · [Figure 3 crop recovery](results/figure3_crop_recovery.csv) · [Figure 3 radius summary](results/figure3_radius_summary.csv) | We provide the plotted aggregate values. |
+| [results/inputs](results/inputs) and [results/provenance.csv](results/provenance.csv) | We extract the final aggregate inputs from the submission supplement and list each source and digest. |
+| [scripts/build_manuscript_outputs.py](scripts/build_manuscript_outputs.py) | We recompute the exact intervals, joint states and paired comparisons, then rebuild Tables 1–5 and Figures 2–3. The reconstructed figures preserve the data and use an independent layout. |
+| [reproduce_sequential.py](reproduce_sequential.py) and [reproduce_posthoc_order.py](reproduce_posthoc_order.py) | We replay decisions from the anonymized observation packets supplied with the manuscript. |
+| [study_code](study_code) and [figures](figures) | We provide the analysis and receiver sources and the original manuscript artwork. |
 
-We verified the sequential and post hoc results with Python, NumPy, and SciPy. We supplied the analysis plans, the complete S1–S7 result tables and the audit records in the accompanying `Supplementary_Data.zip`. We supplied the two anonymized decision archives in the accompanying `Supplementary_Code.zip` under `records/`. The replay resolves `records/` beside the scripts and takes the path to `Supplementary_Data.zip` as its argument. We used the following commands with both companion files available locally.
+We rebuilt the public tables and figures with Python 3.13, Matplotlib 3.10.9, NumPy 2.4.6, and SciPy 1.17.1. The public reproduction uses only the aggregate inputs in this repository.
 
 ```text
 python -m pip install -r requirements.txt
+python -X utf8 scripts/build_manuscript_outputs.py --output reproduced
+```
+
+We compared all table rows with the LaTeX manuscript and compared the figure data with the official graphics and archived supplement. We verified file identity against [SHA256SUMS](SHA256SUMS).
+
+For decision-level sequential replay, we supplied the complete result tables in the accompanying `Supplementary_Data.zip` and the anonymized observations in `Supplementary_Code.zip` under `records/`. We run the scripts with `records/` beside them and the data ZIP path as the argument.
+
+```text
 python -X utf8 reproduce_sequential.py Supplementary_Data.zip
 python -X utf8 reproduce_posthoc_order.py Supplementary_Data.zip
 ```
 
-We use [COCO 2017](https://cocodataset.org/#download) and [DiffusionDB](https://huggingface.co/datasets/poloclub/diffusiondb) from their public distributors, and the [Adobe TrustMark implementation and Q checkpoints](https://github.com/adobe/trustmark/tree/010a8f3bf885eec6f2aaa418380afc41d68bb3e5). The portable replay starts at the decision records. Image-to-packet inference also depends on the source images, model weights, and the original measurement environment. The manuscript's supplementary files provide the numerical evidence and replay inputs.
+We used [COCO 2017](https://cocodataset.org/#download) and [DiffusionDB](https://huggingface.co/datasets/poloclub/diffusiondb) from their public distributors, and the [Adobe TrustMark implementation and Q checkpoints](https://github.com/adobe/trustmark/tree/010a8f3bf885eec6f2aaa418380afc41d68bb3e5). Image-to-packet inference also depends on the source images, model weights, and measurement environment.

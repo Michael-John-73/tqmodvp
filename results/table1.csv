@@ -1,0 +1,7 @@
+Condition,Natural FA,Generated FA,Other FA,WM,ER,Base ER,Base decision
+Unaltered,10,7,4,0,2997,2997,Pass
+JPEG quality 85,5,4,8,0,2991,2991,Pass
+Resize 75%,3,5,7,0,2998,2998,Pass
+Rotate 90°,9,7,4,6,2812,0,Fail
+Crop 90%,5,6,6,0,2997,2997,Pass
+Gaussian noise,4,7,4,0,2997,2997,Pass

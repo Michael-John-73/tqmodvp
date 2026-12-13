@@ -1,0 +1,5 @@
+population,metric,n,gains,losses
+negative_natural,FA,3000,69,0
+negative_generated,FA,3000,57,0
+negative_other_watermark,FA,1959,54,0
+positive,WM,3000,26,0

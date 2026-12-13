@@ -1,0 +1,70 @@
+{
+  "created_at": "2026-12-05T04:08:28+09:00",
+  "target": "Declared BCH_5 sending system, fixed official Q public first return",
+  "promotion": "rotation FA and jointly WM/ER must PASS every registered cell; base is comparator only",
+  "stops": "Calibration FAIL/INCONCLUSIVE stops before test. An error requires technical recovery from the same registration. Test opened once.",
+  "disjoint_reserved_splits": [
+    "calibration",
+    "test"
+  ],
+  "count_per_population_per_phase": 3000,
+  "official_commit": "010a8f3bf885eec6f2aaa418380afc41d68bb3e5",
+  "seed": 20261008,
+  "encoder": "BCH_5",
+  "strength": 1.0,
+  "candidate": "rotation",
+  "reference": "base",
+  "schema_gate": 1,
+  "conditions": [
+    {
+      "condition_id": "clean",
+      "kind": "clean"
+    },
+    {
+      "condition_id": "jpeg85",
+      "kind": "jpeg",
+      "quality": 85
+    },
+    {
+      "condition_id": "resize75",
+      "kind": "resize",
+      "factor": 0.75
+    },
+    {
+      "condition_id": "rotate90",
+      "kind": "rotate",
+      "degrees": 90
+    },
+    {
+      "condition_id": "crop90",
+      "kind": "crop",
+      "fraction": 0.9
+    },
+    {
+      "condition_id": "noise001",
+      "kind": "noise",
+      "sigma": 0.01
+    }
+  ],
+  "negative_populations": [
+    "natural",
+    "generated",
+    "other_watermark"
+  ],
+  "positives": "same 3000 natural originals with Q",
+  "family": 144,
+  "tail_alpha": 0.00034722222222222224,
+  "limits": {
+    "FA": 0.01,
+    "WM": 0.01,
+    "ER": 0.9
+  },
+  "count_boundaries": {
+    "max_FA_per_cell": 12,
+    "max_WM_per_cell": 12,
+    "min_ER_per_cell": 2755
+  },
+  "training": false,
+  "expected_rows_per_phase": 72000,
+  "expected_decisions_per_phase": 144000
+}

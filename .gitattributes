@@ -3,3 +3,5 @@
 *.png binary
 *.npz binary
 *.zip binary
+/protocol/** -text
+/scripts/*.py text eol=lf

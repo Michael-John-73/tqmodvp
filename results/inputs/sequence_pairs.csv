@@ -1,0 +1,13 @@
+comparator,cap,gains,losses,n
+selected_fixed,1,0,47,2000
+selected_fixed,2,0,12,2000
+selected_fixed,3,0,0,2000
+selected_fixed,4,0,0,2000
+selected_fixed,5,0,0,2000
+selected_fixed,6,0,0,2000
+reference_d3,1,0,47,2000
+reference_d3,2,0,12,2000
+reference_d3,3,0,0,2000
+reference_d3,4,0,0,2000
+reference_d3,5,0,0,2000
+reference_d3,6,0,0,2000

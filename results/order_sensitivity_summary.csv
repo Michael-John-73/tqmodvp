@@ -1,0 +1,9 @@
+policy,scope,orders,orders_with_late_exact_recovery,min_late_er,max_late_er
+fixed_3,crop_positions_1_to_3,360,0,0,0
+fixed_3,crop_positions_4_to_6,360,360,5,10
+fixed_3,unedited_version_last,120,48,0,10
+fixed_3,swap_positions_3_and_4,1,1,10,10
+relax_234,crop_positions_1_to_3,360,0,0,0
+relax_234,crop_positions_4_to_6,360,360,5,19
+relax_234,unedited_version_last,120,48,0,19
+relax_234,swap_positions_3_and_4,1,1,11,11

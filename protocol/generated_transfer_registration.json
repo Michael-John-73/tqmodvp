@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "population": "DiffusionDB-2M, one eligible image per prompt family, marked & unmarked pair per source",
+  "sampling": "SHA-256 deterministic ordering, historical eligible pool only; n independent source/prompt families per cell. Source duplicates, registered families and dHash Hamming <=4 excluded within and across study. Unlogged uses, other projects and training exposure cannot be ruled out.",
+  "n": 1024,
+  "conditions": [
+    "clean",
+    "rotate90",
+    "jpeg60",
+    "crop90",
+    "crop825",
+    "crop75"
+  ],
+  "crop825": "Round each side to nearest integer at 33/40 retention, ties to even; centered, floor offset, no rescale (same geometry as crop75/crop90). Single interior probe, not a threshold estimator.",
+  "arms": [
+    "official_first",
+    "continue_schema",
+    "hard_only",
+    "joint_evidence"
+  ],
+  "criteria": {
+    "ER_lower": 0.9,
+    "FA_upper": 0.01,
+    "WM_upper": 0.01,
+    "alpha": 0.05,
+    "notes": "Separate all 4 fixed receivers x 6 conditions x (matched generated FA, marked WM, marked ER) x two exact binomial tails. FAIL if opposite bound excludes threshold, otherwise INCONCLUSIVE. Not a repeat of v7 three negative-population certification.",
+    "simultaneous_directions": 144
+  },
+  "anchor": "frozen hard_only; comparisons against fixed v7 joint_evidence, continue_schema and official_first",
+  "seed": "peer-review-generated-positive-transfer-01",
+  "source_sha256": "b5e8e476725af6c2838d43c9d2ff4b96210de1949539f155d8046a0237ecb6f0",
+  "stop": "Fixed n. Show every predeclared cell. No tuning, pooling sources with v7, or changing hypotheses after outcomes."
+}

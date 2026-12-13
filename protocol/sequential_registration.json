@@ -1,0 +1,310 @@
+{
+  "payload": {
+    "blind_schema": 1,
+    "code": {
+      "collector": {
+        "collector": "3769300af8ebd7ae3826312b7e5e992747913ad5a2b49a46e9c39e94ca3fd5bc",
+        "upstream": {
+          "local_5080/control/v5/main.json": "0fae64cf0d8df31566f49863d79c23a87cce4b2ce93b69d17a4c929c99d1d18e",
+          "local_5080/models/decoder_Q.ckpt": "e3d9cea5406a26590735719f8f15cb10802b11852ae69047eaf4cf17214df781",
+          "local_5080/models/encoder_Q.ckpt": "dc382c3f6b4fd568b27d6fbb763d6ffc2d2587126d84afe9d5ee95b4c5d99826",
+          "local_5080/models/trustmark_Q.yaml": "43f37103f92efa8bd6b1c5902bb537cc12a981dc699fca19d9bb7de8c62d03d9",
+          "local_5080/models/trustmark_bbox_Q.ckpt": "7e1da5667a4da070573d71bbf5a03d586f8836397bbcdf2c2044865ec37df0a5",
+          "local_5080/models/trustmark_bbox_Q.yaml": "ece16973942447c68c0ac418ba87147f80c0946d5cd794b5451a95d9d848da0b",
+          "trustmark_q_feasibility_v6/blind_bch_probe.py": "2a6cc9d4bb07cc0748a900ec6d0aff0587e386a6582ec393997c3072c1663cdb",
+          "trustmark_q_feasibility_v6/gpu_optimization/benchmark_gpu.py": "1b5f6ffe85b9a4a6e4bbfc93eb39e84215420d3360bcad4707d5fc4322c915a3",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_ecc_exact.cu": "9a2bd5b0255f9c26a71d2d0f1fa0e9256e4a7cbd12e149816cb805ee7a013bd4",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_ecc_exact.py": "541131188a7c447cafba5214ee24ff0a71590e7ea8335023074176fd17c0c5fb",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_ecc_tables.bin": "53640a53a64563ea8ff45cdc86931faf3feb3cc5eacf247816e4d2c2a010008b",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_encode_exact.py": "31bcb2e0454b3bdd1d848866a16eb4d6d89d72c0a88ac902516eaa7924028dc9",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_hash_exact.cu": "51b3550ada9f04189b5b22a7c62aaa97794dac8470d83daca7f369e100dd900a",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_hash_exact.py": "2d6f142634a272738c11f82b080c191ba570e4a16ad506e6c27c25e879167133",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_jpeg_exact.cu": "b6956756551a1c394ff6af2a627c58533bf0ece2dcd9e3613aaea43caa06b75a",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_jpeg_exact.py": "66b412986970d96b69fc99b1e2537639cc37f5f8f21470914c092aab685d89a5",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_noise_exact.cu": "afa20f3bb147b1c2da3f0e713382dcbbe0d479ca1b07d4331bede3e9c387988b",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_noise_exact.py": "f56db5bce81cf761b0cc8a408a0c9cbc57d8ffdf205e639edab693a334bedc2f",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_nvrtc.py": "707e11f05eca2d3ae22724b40c439157b9d816b1a9d2ff2977d5bc2c10930df4",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_only_decoder.py": "669078c9d81a8cb6405136d723520bc159006922ee49d60ccc9db828b3574d8d",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_only_stream.py": "3c99af7b9e1bf9b8de86a5eefe416d03973d6d29deabc48b744c52f11871f156",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_read_image.py": "3086918e903a827a63d1195f3bcf1a26cb9a934b23044bae416f34172a4d2b16",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_read_jpeg.cu": "fece8c16a4479feb748b14c5ef7cf80e876f212bde5cd564daf94823b9b70f4d",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_read_jpeg.py": "3b36f3747d58f1ee76e142286c84c2731d742d59195f7b9d6fced6a3a99fb317",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_read_png.cu": "12c4d70bb9c1aafa9dc933005a6efd84a56de4413a6928b157ac9dd367c08236",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_score_exact.py": "7ea5916284babcaff7944ec9d19c31591825f00fec4c7ef318ab5b94686079bb",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_stage_exact.py": "7b4f05ab9accb78e578d829f8f4042d39a4d36396f3b11f35d341441cab6c0a5",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_targets_exact.cu": "23dc30b44b4126d97aad9daef48a87402f6197f32e600fcb9a49f3186da48ed5",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_targets_exact.py": "4762fcee7fb2d3c123e1ec822bffb448efe031cd7aa9b5e9b7d2091bfb3298bf",
+          "trustmark_q_feasibility_v6/gpu_optimization/gpu_transform_exact.py": "558fefdda4d3f9bfab517301ff0190f26f8833433ede2cd7fdb8bc06ea2b496a",
+          "trustmark_q_feasibility_v6/independent_gpu.py": "7c4bf8caa8cdb19ba3265a25d25a25401f897186345638f1463d9ee6c433561c",
+          "trustmark_q_protocol/src/trustmark_audit/__init__.py": "8a22f72fac4004982cc732b38927247cf7ccfb046f8d9f3f52b26458ee24ed1b",
+          "trustmark_q_protocol/src/trustmark_audit/__main__.py": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a",
+          "trustmark_q_protocol/src/trustmark_audit/backends.py": "b7c161736986d739c8c6199a0a71116fcb1d46332f7ac59aa463a0c0951207b9",
+          "trustmark_q_protocol/src/trustmark_audit/cli.py": "3e33ff34451e8799de62783b36262f995faf39295757d3dd321219d189fa9dda",
+          "trustmark_q_protocol/src/trustmark_audit/data.py": "8a0cb07c513122857c0cbdd52469a5296d91b644ad26bee74f3159bd55d801b7",
+          "trustmark_q_protocol/src/trustmark_audit/hardware.py": "e26ebf3f5e9e47a69ae9353a25166c76709496b99b822dffb7d6f509aebbe29a",
+          "trustmark_q_protocol/src/trustmark_audit/io.py": "c8bfd70aab14dd774a1ba536039db5ae66e26284991a3b304748dad19176c2ad",
+          "trustmark_q_protocol/src/trustmark_audit/paired.py": "aa96f36410f338fb7f19f36c056ef8edc9af6ea500a5a9a657942881dc89b45b",
+          "trustmark_q_protocol/src/trustmark_audit/readiness.py": "71166c91274a458ba79d10a89a2124e981515bff20b9c0be1e1ef6bf82f7326e",
+          "trustmark_q_protocol/src/trustmark_audit/runner.py": "0662053f018e4ee1666b45f652b432cd0b3b1edc87e4fb669fd17dedce4de8bc",
+          "trustmark_q_protocol/src/trustmark_audit/selection.py": "6e12ab0db151b29784e34f73db49ca9b0d98d69b9aa745aa4dd0cfe3b058634e",
+          "trustmark_q_protocol/src/trustmark_audit/state.py": "6e27e724cefd3010c1f65040dc43c4df5f949cda1694b6d41d22d7c666095423",
+          "trustmark_q_protocol/src/trustmark_audit/statistics.py": "7c3759260f684a3a2ec3433cac847998bedae79eb64cb4eac404c7bd7635cefa",
+          "trustmark_q_protocol/src/trustmark_audit/vram.py": "34909fc6bcf33283d0a2f6258e336dd13adfaae4609d1c28004115cbc7f74c9d",
+          "trustmark_q_protocol/src/trustmark_audit/workflow.py": "5497394dba59e773c32506bef4b2ff7f69a962b555f6245c3eb857f2a5dc1478",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/KBNet/arch_util.py": "ed6d533d8136f0aecedaa7b1877f5a864b1fe9c6d424ddb61c87e9c52777fe4a",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/KBNet/kb_utils.py": "9be58971c75a8e5dc0527ad2754aa6121e5e0138f4ab81e137f2f554611575bc",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/KBNet/kbnet.py": "ec9de1f020b5f7e416e4fd2852e1269ce085057ed2bbb1a4c1adf0a57219f786",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/KBNet/kbnet_l_arch.py": "f0a68dbeab56c5e2f8f4d2ff99f6ad17034797b5bf38046c30e2bc430473ff06",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/KBNet/kbnet_s_arch.py": "a89daf5e051b1b709a02bca76573dd1fe7912639bebaab7309de7150c4ce2b63",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/__init__.py": "06e45941bf71307a9ec4e5292ae7d3076ce0657bd83d6fa492a9bad3a9b29ec1",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/bbox_detector/anchor_utils.py": "04a06e66e98cd1ddd3d5aa0b4ba51909d91cd097e0ec1a39309a5910d7e36ace",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/bbox_detector/det_utils.py": "d824ac82264dcd542ca866601894448557e78a4ac56e7a436d367996bf750029",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/bbox_detector/faster_rcnn.py": "1dc8434d57e09eb6cc310a487fc65aab546c618bd882ebd0a37ebb5517051cd4",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/bbox_detector/generalized_rcnn.py": "97774bb24392c8e56001c4def257472c56027be88eea46e3b7a4ed7301cfcb0b",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/bbox_detector/image_list.py": "1b036f7a10616e3c5c4352f0e97fe953bb820d5bec2d726623e8092314d4a550",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/bbox_detector/roi_heads.py": "b921f604076d4a8a4909ff15e0944b17616db73198b7aa27fc5b42947617fd2c",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/bbox_detector/rpn.py": "f320e6dcdf8cdedab04db3e9feb639d5161bda08801abd13f7b74cf38fcfba21",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/bbox_detector/transform.py": "2d1d3b744a33a9540f7b2a752cc2e0839680d004d65cdde9846e1c2e15ccd49a",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/bchecc.py": "fc3a24b66ae4c69542e4e9c32c349894c2ceceb5285585f497df93ff44aeeec7",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/datalayer.py": "26d991b9b31477de716fab2a63a7ffad7595f88e67c89e1a25406bd2de924429",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/denoise.py": "418b4c4d967555328601e1b8038ea9d1092f4bc9b7701fff236f30935ad523a0",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/model.py": "0075c0af08b209bb91756885f6e093858edeeede54bda8e2f7a78ec589925548",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/trustmark.py": "a720a985a100542e25b2a84a169291ff5258adca004194d5e5370bb71e9a772c",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/unet.py": "670296b1e16a8159c3ffdcc58ec35eff13f2455e4959ba251c240747f2f81021",
+          "trustmark_q_protocol/vendor/trustmark/python/trustmark/yolo_wo_decoder_multibox.py": "2af737a94b7598ed63d33993ef6d22abcccf3daa5fd88f8c1604f4126cf9d442",
+          "trustmark_q_rule_study_v7/analyze.py": "11b99bc2382cca427b7da85d7aa94be85d3839e66a1a9947d5185e56c45cf76c",
+          "trustmark_q_rule_study_v7/gpu_observations.py": "e6b840caf02741427e8f22ea4a099feb5df858d7a6bb4baab0fb853584d0fd81",
+          "trustmark_q_rule_study_v7/results/registration.json": "a87b713c82b2677b813f158270b453bc8be4dab8f7eefaef2578e81cd857c90c"
+        }
+      },
+      "experiment": {
+        "audit.py": "7f2cf6355bc829a539f4feb8c394ebebcd6384355f9dc1e103938f69d16ebf31",
+        "cohort.py": "31970bba2a1c0941b98edbea0525d59b969671577aee25075969124791680039",
+        "decisions.py": "3bb31d68849c4d532f12c54fa7e3c3e54fcda3452667b655d4e78cbfe39e250e",
+        "gpu_controls.py": "a63801fd6f7a2724d2bb412050a5dfb58b240400e607c6300d710b4e3785a99e",
+        "observations.py": "3769300af8ebd7ae3826312b7e5e992747913ad5a2b49a46e9c39e94ca3fd5bc",
+        "order_sensitivity.py": "31e360f808700e3c49a790f399b4b20a8a5ea78d53c5058c443d874dfaec156f",
+        "planning.py": "e9a43f0c445c0f5732181480ffe46c063d696f02b9f66e62cdd1715ae876f0db",
+        "workflow.py": "c9185f8534d5a669f2a6fe3d851fda305fe1242279403088bd14bfd60fbb6715"
+      }
+    },
+    "contract": {
+      "absolute_family": {
+        "alpha": 0.025,
+        "calibration_arms": 7,
+        "caps": 6,
+        "metrics": 5,
+        "tails": 2,
+        "test_arm_roles": 3
+      },
+      "across_rounds": "stop permanently at first nonconflicting return; every edited input derives from the same original",
+      "angles_ccw": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "comparison": "candidate must reproduce its frozen prefix. Confirm a larger range vs the calibration-selected fixed rule only on a larger frozen K with a simultaneous fixed FAIL by that cap, plus reproduction of the selected fixed prefix. At equal frozen K require both passing prefixes and positive adjusted paired ER difference. Other comparisons are diagnostic.",
+      "conditions": [
+        "jpeg60",
+        "resize75_jpeg85",
+        "crop90",
+        "rotate90_jpeg85",
+        "noise001",
+        "clean"
+      ],
+      "fixed_tie_order": [
+        "fixed_3",
+        "fixed_2",
+        "fixed_4"
+      ],
+      "operating_range": "largest contiguous passing prefix from cap 1; largest isolated passing cap is descriptive",
+      "paired_family": {
+        "alpha": 0.025,
+        "caps": 6,
+        "comparators": [
+          "selected_fixed",
+          "fixed_3"
+        ],
+        "endpoint": "ER",
+        "method": "two-sided exact McNemar then Holm"
+      },
+      "radii": {
+        "fixed_2": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "fixed_3": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "fixed_4": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "late_relax": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "late_tighten": [
+          3,
+          3,
+          3,
+          2,
+          2,
+          2
+        ],
+        "relax_234": [
+          2,
+          2,
+          3,
+          3,
+          4,
+          4
+        ],
+        "tighten_432": [
+          4,
+          4,
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      "radius_definition": "Hamming distance on the first 96 protected hard bits vs re-encoded BCH_5 candidate",
+      "scheduled_tie_order": [
+        "relax_234",
+        "tighten_432",
+        "late_tighten",
+        "late_relax"
+      ],
+      "schema": 1,
+      "selection": "for each class maximize passing prefix, then ER lower bound at that cap, then minimize worst error upper bound there, then candidate order; stop if either class has no passing prefix",
+      "thresholds": {
+        "ER_all_positive": 0.9,
+        "FA_each_negative": 0.01,
+        "WM_all_positive": 0.01
+      },
+      "within_round": "eligible if ECC returns schema1 and distance<=radius; abstain on conflicting eligible payloads"
+    },
+    "control_qualification": "879d99edb81280b3145f445f18bac9c66834412b9778977f61099891f5f8fd36",
+    "denominators": {
+      "calibration": 2000,
+      "development": 32,
+      "test": 2000
+    },
+    "manifests": {
+      "calibration": "cf51a28ca0d138f700cf27b535826ac9361e1b0e06010cb7051629d2230c5dfc",
+      "cohort_receipt": "d1f3823b43c0bf8f2d1a8c01fc83aef06d61e865b3c8d00339fbd724874392aa",
+      "development": "2f6a8c5dd213b5c8969ca035bc082699fd8890f6a97c9446abd770fd3feac952",
+      "test": "f343d14aa9bc87bfe470e031b3e4ded080039c270b616a3a7eb580a935ca6936"
+    },
+    "plan": {
+      "calibration_n_per_stratum": 2000,
+      "cells": [
+        {
+          "max_events": 4,
+          "metric": "error",
+          "minimum_exact": null,
+          "minimum_zero_error_n": 969,
+          "n": 2000,
+          "phase": "calibration",
+          "probability_of_passing_single_endpoint": {
+            "0.0005": 0.9963516434928296,
+            "0.001": 0.9474372512975554,
+            "0.002": 0.6288370004325738,
+            "0.005": 0.0289692396491663,
+            "0.01": 1.5872835031297658e-05
+          },
+          "roles": 7,
+          "tail": 5.9523809523809524e-05
+        },
+        {
+          "max_events": 149,
+          "metric": "miss_or_wrong",
+          "minimum_exact": 1851,
+          "minimum_zero_error_n": 93,
+          "n": 2000,
+          "phase": "calibration",
+          "probability_of_passing_single_endpoint": {
+            "0.025": 0.9999999999994141,
+            "0.05": 0.9999990392220164,
+            "0.075": 0.4878642825475461,
+            "0.09": 0.007393632790290896,
+            "0.1": 4.571581939627083e-05
+          },
+          "roles": 7,
+          "tail": 5.9523809523809524e-05
+        },
+        {
+          "max_events": 5,
+          "metric": "error",
+          "minimum_exact": null,
+          "minimum_zero_error_n": 884,
+          "n": 2000,
+          "phase": "test",
+          "probability_of_passing_single_endpoint": {
+            "0.0005": 0.9994088766926241,
+            "0.001": 0.9834905195799458,
+            "0.002": 0.7852869675027482,
+            "0.005": 0.0666128906920172,
+            "0.01": 6.78734945235049e-05
+          },
+          "roles": 3,
+          "tail": 0.0001388888888888889
+        },
+        {
+          "max_events": 152,
+          "metric": "miss_or_wrong",
+          "minimum_exact": 1848,
+          "minimum_zero_error_n": 85,
+          "n": 2000,
+          "phase": "test",
+          "probability_of_passing_single_endpoint": {
+            "0.025": 0.9999999999994141,
+            "0.05": 0.999999756521418,
+            "0.075": 0.5885037382428094,
+            "0.09": 0.014243972253405525,
+            "0.1": 0.00012160414054551983
+          },
+          "roles": 3,
+          "tail": 0.0001388888888888889
+        }
+      ],
+      "development_n_per_stratum": 32,
+      "interpretation": "Prospective binomial single-endpoint probabilities. Shared sources induce dependence; these values must not be multiplied to estimate joint power.",
+      "test_n_per_stratum": 2000
+    },
+    "positive_payload_bits": 61,
+    "preflight_sha256": "d98f009731fc1759c48a1a424d4265c807b36f412e3690ab7839c3362a09d7eb",
+    "rounds": [
+      "jpeg60",
+      "resize75_jpeg85",
+      "crop90",
+      "rotate90_jpeg85",
+      "noise001",
+      "clean"
+    ],
+    "schema": "tmq-sequential-v9.1",
+    "software_checks": "8c541af6e80c3e6e4b5259b57f6f57ca67e06e51f5af674453280cf8b93e410f",
+    "source_hash_check": "33b1811aa18a38154ec830ca54c96fba1bb7c7e137c9efed9c186975a9e1e319",
+    "weights_updated": false
+  },
+  "sha256": "06b15b27a19ca46dec108bcdc307f4ffb820b81a4475395822f22131ab962e80"
+}

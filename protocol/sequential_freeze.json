@@ -1,0 +1,19 @@
+{
+  "payload": {
+    "parents": {
+      "registration": "ca7b51b1d046997a83c1ab3cb9f1247d0337d32bac154c6cb52794eccee078ef",
+      "scored_calibration": "c10642f430194a9c6d67b5e1b665bc74fc9cbba4376833c54037c1577f3dc4c0"
+    },
+    "frozen": {
+      "fixed": {
+        "name": "fixed_3",
+        "k": 6
+      },
+      "scheduled": {
+        "name": "relax_234",
+        "k": 6
+      }
+    }
+  },
+  "sha256": "a554a243ee71e32cdfdc412ab4a5447c3da1a7e8f6997c7acada19e0e7069ad9"
+}

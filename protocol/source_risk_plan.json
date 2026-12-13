@@ -1,0 +1,32 @@
+{
+  "created_at": "2026-12-05T05:06:16.6924888+09:00",
+  "classification": "Supplementary plan specified during ongoing collection without using fresh outcome arrays. Separate source-level questions.",
+  "primary": "joint_evidence",
+  "comparisons": [
+    "first_schema_gate",
+    "continue_schema",
+    "evidence_only"
+  ],
+  "sets": [
+    "original6",
+    "all16"
+  ],
+  "metrics": [
+    "any_FA_three_negative_populations",
+    "any_WM_positive",
+    "all_ER_positive"
+  ],
+  "tails": 240,
+  "holm_family": 30,
+  "registration_sha256": "a87b713c82b2677b813f158270b453bc8be4dab8f7eefaef2578e81cd857c90c",
+  "analysis_sha256": "e93f92939606e12b0f74472d1f6ac830c6ab01411a0fba40cc7d22ca87ef9bdc",
+  "progress_at_plan": {
+    "phase": "fresh",
+    "done": 1440,
+    "total": 7959,
+    "start": "2026-12-05T04:59:43+09:00",
+    "current": "2026-12-05T05:06:12+09:00",
+    "elapsed": 389,
+    "estimated_phase_end": "2026-12-05T05:26:31+09:00"
+  }
+}

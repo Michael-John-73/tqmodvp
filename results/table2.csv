@@ -1,0 +1,6 @@
+Population and event,Inputs,Distance,+Logits,Combined,Added,Removed
+"Natural negatives, FA",48000,0,0,2,2,0
+"Generated negatives, FA",48000,0,0,7,7,0
+"Other watermark, FA",31344,0,0,1,1,0
+"Marked natural, WM",48000,0,0,0,0,0
+"Marked natural, ER",48000,42353,42353,42357,9,5

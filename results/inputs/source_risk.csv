@@ -1,0 +1,13 @@
+population,metric,arm,k,n
+negative_natural,FA,continue_schema,71,3000
+negative_natural,FA,hard_only,0,3000
+negative_natural,FA,joint_evidence,2,3000
+negative_generated,FA,continue_schema,61,3000
+negative_generated,FA,hard_only,0,3000
+negative_generated,FA,joint_evidence,4,3000
+negative_other_watermark,FA,continue_schema,55,1959
+negative_other_watermark,FA,hard_only,0,1959
+negative_other_watermark,FA,joint_evidence,1,1959
+positive,WM,continue_schema,26,3000
+positive,WM,hard_only,0,3000
+positive,WM,joint_evidence,0,3000

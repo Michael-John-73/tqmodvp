@@ -1,0 +1,30 @@
+{
+  "scope": "Post-hoc reviewer response on a previously inspected v7 cohort. Intervals have nominal simultaneous coverage for the fixed family under independent sampling across sources within a population. Selection on earlier results is not accounted for. No new independent confirmation.",
+  "registration_sha256": "a87b713c82b2677b813f158270b453bc8be4dab8f7eefaef2578e81cd857c90c",
+  "families": [
+    "original6",
+    "all16"
+  ],
+  "populations": [
+    "natural negative",
+    "generated negative",
+    "other-watermark negative",
+    "natural positive"
+  ],
+  "metrics": [
+    "any FA over tested edits in each negative population",
+    "any wrong return over edits in positives",
+    "all exact over edits in positives"
+  ],
+  "comparisons": [
+    "joint_evidence minus hard_only",
+    "joint_evidence minus continue_schema",
+    "hard_only minus continue_schema"
+  ],
+  "interval_rule": "Positive difference favors the left arm. G=improved original, L=worsened original. For Delta=P(G)-P(L) form [CPlo(G)-CPhi(L), CPhi(G)-CPlo(L)]. Each event count has binomial marginal over sources. Bonferroni allocates 0.05/(4*30) to each one-sided bound; arbitrary dependence between groups, repeated conditions and contrasts is permitted. Exact two-sided McNemar with Holm over 30 tests is a separate family and need not agree with projected interval.",
+  "utility_sensitivity": "Description of one randomly edited input, not the any/all endpoint. Fixed uniform edit distribution, uniform among the three negative groups, prevalence .01/.1/.5, exact gain +1, reject 0, false/wrong return both -c for c in {1,10,100}. DeltaU = pi*(deltaER-c*deltaWM) - (1-pi)*c*deltaFA. Break-even is model sensitivity based on empirical rates and is undefined if no crossover in [0,1]; no CI or deployment prior estimated.",
+  "unit": "unique source per population; positive and natural negative are paired versions of the same images. Familywise guarantee does not require independence among tests.",
+  "hardware": "Use sealed outcomes without rerunning fixed neural network. GPU for all outcome calculations, grouping, confidence intervals and exact tests. I/O, archive and results checking, independent SciPy reference on host.",
+  "analysis_sha256": "6904e183c44f2931f46a02e2eb79a1c13196c0fcdc156396c9f74460b6aef110",
+  "frozen_at": "2026-12-05T05:59:06.5643257+09:00"
+}

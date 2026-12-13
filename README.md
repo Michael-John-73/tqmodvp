@@ -1,0 +1,66 @@
+# TrustMark-Q Multi-Observation Decision Verification Protocol
+
+We evaluate when a blind TrustMark-Q receiver can release a message while meeting image-level error and recovery limits. We fixed the Q encoder and decoder, embedding strength, and BCH_5 schema. We compared the public decoder's first return with schema checks, continued search, and acceptance based on agreement with a re-encoded candidate.
+
+## Verification workflow
+
+![Figure 1. TrustMark-Q verification workflow on COCO image 255965](figures/fig1_verification_flow.png)
+
+**Figure 1.** We insert a Q watermark, create a central crop retaining 75% of each side, and decode four orientations. Only the 270° view of the crop returns a message, with schema 2. The public first-return rule releases that message, and the distance-only and combined rules abstain. We compare the final return with the embedded message after the receiver commits. Photograph adapted from Pierre-Selim, [The cat next door](https://www.flickr.com/photos/pierre-selim/6277341642/), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [PDF figure](figures/fig1_verification_flow.pdf)
+
+## Image-level operating range
+
+We count a return as a false acceptance (FA) on an image without the experimental Q watermark. On marked images, a return counts as exact recovery (ER) if the schema and all 61 payload bits match, and as a wrong-message return (WM) otherwise. We use all marked originals as the WM and ER denominator, including abstentions. A configuration qualifies when the simultaneous upper bounds for each registered FA group and for WM are at most 1%, and the simultaneous lower bound for ER is at least 90%.
+
+![Figure 2. Joint decisions for 12 receiver rules across 16 edits](figures/fig2_operating_map.png)
+
+**Figure 2.** We applied the 12 rules to the same four-view observations across 16 edits on 7,959 independent originals. We observed 0 qualifying edits for public first return, 10 for continued schema-matched search, and 14 each for the three-bit distance rule and the primary combined rule. [PDF figure](figures/fig2_operating_map.pdf)
+
+![Figure 3. Recovery under cropping and joint decisions by Hamming radius](figures/fig3_transfer_radius.png)
+
+**Figure 3.** We measured exact recovery on marked DiffusionDB originals at three central crop sizes (a). Crop percentages give the fraction of each original side retained. We evaluated six distance thresholds on the earlier archived observations (b). [PDF figure](figures/fig3_transfer_radius.pdf)
+
+## Hypotheses and independent evidence
+
+| Hypothesis | Evidence | Result |
+| --- | --- | --- |
+| H1 · False acceptance limits | Schema-checked rotation search passed all 18 edit-by-negative-group FA checks across six edits. The largest simultaneous FA upper bound was 0.859%. | Supported for the selected receiver and tested conditions |
+| H2 · Wrong-message and exact-recovery limits | All six edits passed both marked-image limits. At 90° rotation, we observed 6 wrong messages and 2,812 exact recoveries among 3,000 marked originals. The simultaneous WM upper bound was 0.651%; the ER lower bound was 92.097%. | Supported for the selected receiver and tested conditions |
+| H3 · Conditional validity of expanded search | Rotation search passed the five conditions in which the original-view receiver qualified. The original-view receiver failed the eligibility condition at 90°. | Supported for the five eligible conditions |
+| H4 · Qualification after calibration and freeze | The frozen schema-checked rotation receiver reproduced all 30 required decisions on 9,000 unused originals. | Supported |
+| R1 · Sequential inspection range | On 6,000 independent originals, both frozen radius rules met all five joint criteria at each registered cap from one through six. Both exactly recovered the same 1,999 of 2,000 marked originals by inspection three, with zero new exact recoveries at inspections four through six. | Supported for the registered order |
+| R2 · Superiority of the radius schedule | At cap six, the schedule gained zero and lost zero exact recoveries relative to the fixed radius (Holm-adjusted $p=1$). | Superiority unestablished |
+
+We counted each of the three negative groups separately. The H1–H4 test had 3,000 originals per group, and the R1–R2 test had 2,000 per group. The natural negatives supplied matched marked positives.
+
+### Paired exact recovery in registered order
+
+| Inspection cap | Fixed radius 3 | Schedule (2, 2, 3, 3, 4, 4) | Gains | Losses | Holm-adjusted $p$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,921 | 1,874 | 0 | 47 | $1.71\times10^{-13}$ |
+| 2 | 1,976 | 1,964 | 0 | 12 | 0.00488 |
+| 3–6 (each) | 1,999 | 1,999 | 0 | 0 | 1 |
+
+We calculated paired gains and losses for the schedule relative to the fixed radius on the same 2,000 marked originals. The registered order is JPEG quality 60, resize to 75% followed by JPEG85, 90% central crop, 90° rotation followed by JPEG85, Gaussian noise with standard deviation 0.01, and no edit.
+
+### Post hoc order sensitivity
+
+We replayed the 720 permutations of the six archived versions on the same test cohort. When the 90% central crop occupied positions four through six, both rules showed additional exact recoveries after inspection three. When the crop occupied positions one through three, neither showed any. Exchanging versions three and four shifted 10 fixed-rule and 11 scheduled-rule recoveries to later inspections. Each rule retained the same final recovery set for that exchange. We interpret these results as sensitivity to order on the archived cohort.
+
+## Data, code, and reproduction
+
+| Path | Contents |
+| --- | --- |
+| [reproduce_sequential.py](reproduce_sequential.py) and [reproduce_posthoc_order.py](reproduce_posthoc_order.py) | We replay registered and post hoc decisions on the released records. |
+| [study_code](study_code) | We provide the measurement and analysis sources. We edited comments and docstrings for this release and verified that the executable logic matches the source snapshots. The study receipts refer to the files used at measurement time. |
+| [figures](figures) | We provide the original manuscript figure PDFs and PNG copies of the same artwork. |
+
+We verified the sequential and post hoc results with Python, NumPy, and SciPy. We supplied the analysis plans, the complete S1–S7 result tables and the audit records in the accompanying `Supplementary_Data.zip`. We supplied the two anonymized decision archives in the accompanying `Supplementary_Code.zip` under `records/`. The replay resolves `records/` beside the scripts and takes the path to `Supplementary_Data.zip` as its argument. We used the following commands with both companion files available locally.
+
+```text
+python -m pip install -r requirements.txt
+python -X utf8 reproduce_sequential.py Supplementary_Data.zip
+python -X utf8 reproduce_posthoc_order.py Supplementary_Data.zip
+```
+
+We use [COCO 2017](https://cocodataset.org/#download) and [DiffusionDB](https://huggingface.co/datasets/poloclub/diffusiondb) from their public distributors, and the [Adobe TrustMark implementation and Q checkpoints](https://github.com/adobe/trustmark/tree/010a8f3bf885eec6f2aaa418380afc41d68bb3e5). The portable replay starts at the decision records. Image-to-packet inference also depends on the source images, model weights, and the original measurement environment. The manuscript's supplementary files provide the numerical evidence and replay inputs.
